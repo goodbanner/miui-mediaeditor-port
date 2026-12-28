@@ -30,7 +30,7 @@ if 'android.permission.GET_ACCOUNTS' in s:
     print('  GET_ACCOUNTS 已存在，跳过')
 else:
     s = re.sub(r'(<manifest[^>]*>)', r'\1\n    <uses-permission android:name="android.permission.GET_ACCOUNTS"/>', s, count=1)
-    open(p, 'w', encoding='utf-8').write(s2)
+    open(p, 'w', encoding='utf-8').write(s)
     print('  已注入 GET_ACCOUNTS')
 PY
 
