@@ -31,8 +31,10 @@ echo "==> 绕过 AI 修图「未登录小米账号」门禁（shouldCheckLoginSt
 python3 "$ROOT/tools/patch_login.py" "$DEC"
 echo "  登录门禁已 patch"
 
-echo "==> 绕过 AccountUtil 账号名为空导致的登录窗（ka0/d.a 恒返回假账号）"
-python3 "$ROOT/tools/patch_account.py" "$DEC"
-echo "  账号名已 patch"
+# 注意：不要 fake AccountUtil 账号名（patch_account.py）——云端 AI 要用真实小米账号鉴权，
+# fake "miui_user" 会让服务端拒绝（miId 类型不匹配 20090002）。用户需先在「小米账号」App 登录，
+# AccountUtil 才返回真账号。
+# echo "==> 绕过 AccountUtil 账号名为空导致的登录窗"
+# python3 "$ROOT/tools/patch_account.py" "$DEC"
 
 echo "==> patch.sh 完成"
