@@ -30,7 +30,7 @@ if 'android.permission.GET_ACCOUNTS' in s:
     print('  GET_ACCOUNTS 已存在，跳过')
 else:
     s = re.sub(r'(<manifest[^>]*>)', r'\1\n    <uses-permission android:name="android.permission.GET_ACCOUNTS"/>', s, count=1)
-    open(p, 'w', encoding='utf-8').write(s)
+    open(p, 'w', encoding='utf-8').write(s2)
     print('  已注入 GET_ACCOUNTS')
 PY
 
@@ -40,7 +40,7 @@ echo "==> 注入缺失类桩（miui.os.Build / miui.util.HapticFeedbackUtil / co
 cp -r "$STUBS"/. "$DEC/smali/"
 echo "  已注入 $(find "$STUBS" -name '*.smali' | wc -l) 个桩文件"
 
-echo "==> 绕过 AI 修图「未登录小米账号」门禁（shouldCheckLoginState 恒返回 true）"
+echo "==> 绕过 AI 修图「未登录小米账号」门禁（shouldCheckLoginState 恒返回 false）"
 python3 "$ROOT/tools/patch_login.py" "$DEC"
 echo "  登录门禁已 patch"
 

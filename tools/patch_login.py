@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 绕过 AI 修图「未登录小米账号」门禁：把所有 shouldCheckLoginState(...)Z 改成恒返回 true。
+# 绕过 AI 修图「未登录小米账号」门禁：把所有 shouldCheckLoginState()Z 改成恒返回 false。
 # 用法：patch_login.py <apktool-decoded-dir>
 import os
 import re
@@ -23,7 +23,7 @@ any_pat = re.compile(r'\.method[^\n]*\bshouldCheckLoginState\s*\([^)]*\)[^\n]*\n
 def repl(mo):
     head = mo.group(1)
     directive = mo.group(2) or '    .locals 1\n'
-    return head + directive + '    const/4 v0, 0x1\n    return v0\n' + mo.group(4)
+    return head + directive + '    const/4 v0, 0x0\n    return v0\n' + mo.group(4)
 
 
 count = 0
