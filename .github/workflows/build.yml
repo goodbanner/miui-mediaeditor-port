@@ -9,6 +9,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -67,14 +69,14 @@ jobs:
           set -e
           mkdir -p out && cp signed/*.apk out/mediaeditor-port.apk
           TAG="build-${GITHUB_SHA}"
-          UPLOAD_URL=$(curl -s -X POST \
+          RESP=$(curl -s -X POST \
             -H "Authorization: Bearer ${GH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
             -H "Content-Type: application/json" \
             https://api.github.com/repos/${GITHUB_REPOSITORY}/releases \
-            -d "{\"tag_name\":\"${TAG}\",\"name\":\"mediaeditor-port build ${TAG}\",\"body\":\"CI build ${TAG}\"}" \
-            | python3 -c "import sys,json;print(json.load(sys.stdin).get('upload_url',''))")
-          if [ -z "$UPLOAD_URL" ]; then echo "no upload_url"; exit 1; fi
+            -d "{\"tag_name\":\"${TAG}\",\"name\":\"mediaeditor-port build ${TAG}\",\"body\":\"CI build ${TAG}\"}")
+          UPLOAD_URL=$(echo "$RESP" | python3 -c "import sys,json;print(json.load(sys.stdin).get('upload_url',''))")
+          if [ -z "$UPLOAD_URL" ]; then echo "release create failed: $RESP"; exit 1; fi
           curl -s -X POST \
             -H "Authorization: Bearer ${GH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
