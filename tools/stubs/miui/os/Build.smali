@@ -3,6 +3,7 @@
 .source "Build.java"
 
 .field public static final IS_DEVELOPMENT_VERSION:Z
+.field public static final IS_MIUI_LITE_VERSION:Z
 .field public static final IS_STABLE_VERSION:Z
 
 .method public constructor <init>()V
@@ -15,6 +16,7 @@
     .registers 2
     const/4 v0, 0x0
     sput-boolean v0, Lmiui/os/Build;->IS_DEVELOPMENT_VERSION:Z
+    sput-boolean v0, Lmiui/os/Build;->IS_MIUI_LITE_VERSION:Z
     const/4 v0, 0x1
     sput-boolean v0, Lmiui/os/Build;->IS_STABLE_VERSION:Z
     return-void
