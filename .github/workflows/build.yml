@@ -67,16 +67,17 @@ jobs:
           set -e
           mkdir -p out && cp signed/*.apk out/mediaeditor-port.apk
           TAG="build-${GITHUB_SHA}"
-          RELEASE_URL=$(curl -s -X POST \
+          UPLOAD_URL=$(curl -s -X POST \
             -H "Authorization: Bearer ${GH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/json" \
             https://api.github.com/repos/${GITHUB_REPOSITORY}/releases \
             -d "{\"tag_name\":\"${TAG}\",\"name\":\"mediaeditor-port build ${TAG}\",\"body\":\"CI build ${TAG}\"}" \
             | python3 -c "import sys,json;print(json.load(sys.stdin).get('upload_url',''))")
-          if [ -z "$RELEASE_URL" ]; then echo "no upload_url"; exit 1; fi
+          if [ -z "$UPLOAD_URL" ]; then echo "no upload_url"; exit 1; fi
           curl -s -X POST \
             -H "Authorization: Bearer ${GH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
             -H "Content-Type: application/zip" \
             --data-binary @out/mediaeditor-port.apk \
-            "${RELEASE_URL}?name=mediaeditor-port.apk"
+            "${UPLOAD_URL}?name=mediaeditor-port.apk"
