@@ -1,0 +1,47 @@
+==> 加回 micloud-sdk uses-library（云端 AI 去拖影/AI消除等需要 RtMiCloudSDK 共享库）
+  micloud-sdk 已存在，跳过
+==> 注入缺失类桩（miui.os.Build / miui.util.HapticFeedbackUtil / com.xiaomi.mimotion.MimotionUtils）
+  已注入 3 个桩文件
+==> 补 GET_ACCOUNTS 权限（云端 AI 读小米账号必需，否则 getAccountsByType 返回空）
+  已注入 GET_ACCOUNTS
+==> 绕过 AI 修图「未登录小米账号」门禁（shouldCheckLoginState 恒返回 false）
+  patched 1 in apk_dec/smali_classes2/v60/p.smali
+  patched 1 in apk_dec/smali_classes2/os/d.smali
+  patched 1 in apk_dec/smali_classes2/rx/v.smali
+  patched 1 in apk_dec/smali_classes2/com/miui/mediaeditor/beauty/module/superportrait/a.smali
+  patched 1 in apk_dec/smali_classes2/com/miui/mediaeditor/photo/reflection/eliminate/a.smali
+  patched 1 in apk_dec/smali_classes2/com/miui/mediaeditor/photo/beautification/a.smali
+  patched 1 in apk_dec/smali_classes2/com/miui/mediaeditor/photo/remove/glare/a.smali
+  patched 1 in apk_dec/smali_classes2/com/miui/mediaeditor/photo/crop/a.smali
+  patched 1 in apk_dec/smali_classes2/com/miui/mediaeditor/photo/refocus/module/a.smali
+  patched 1 in apk_dec/smali_classes2/com/miui/mediaeditor/photo/ai_composition/a.smali
+  patched 1 in apk_dec/smali_classes2/ly/c0.smali
+  patched 1 in apk_dec/smali_classes2/wz/e0.smali
+  patched 1 in apk_dec/smali_classes2/a10/n.smali
+  patched 1 in apk_dec/smali_classes2/lz/g.smali
+  patched 1 in apk_dec/smali_classes2/yx/c.smali
+  patched 1 in apk_dec/smali_classes2/m00/d.smali
+  patched 1 in apk_dec/smali_classes2/n50/c.smali
+  patched 1 in apk_dec/smali_classes2/ex/h.smali
+  patched 1 in apk_dec/smali_classes2/q30/a.smali
+  patched 1 in apk_dec/smali_classes2/ss/c.smali
+  patched 1 in apk_dec/smali_classes2/ry/a.smali
+  patched 1 in apk_dec/smali_classes2/p50/r.smali
+  patched 1 in apk_dec/smali_classes2/pz/k.smali
+  patched 1 in apk_dec/smali_classes2/i20/h.smali
+  patched 1 in apk_dec/smali_classes2/n00/l0.smali
+  patched 1 in apk_dec/smali_classes2/i30/b.smali
+  patched 1 in apk_dec/smali_classes2/vt/w.smali
+  patched 1 in apk_dec/smali_classes2/h10/m0.smali
+  patched 1 in apk_dec/smali_classes2/a70/c1.smali
+  patched 1 in apk_dec/smali_classes2/j40/n.smali
+  patched 1 in apk_dec/smali_classes2/gs/b.smali
+  patched 1 in apk_dec/smali_classes2/vw/e2.smali
+  patched 1 in apk_dec/smali_classes2/ks/c.smali
+  patched 1 in apk_dec/smali/wo/b.smali
+  patched 1 in apk_dec/smali/com/miui/mediaeditor/aigccloud/a.smali
+  patched 1 in apk_dec/smali/wl/x.smali
+  patched 1 in apk_dec/smali/wl/g0.smali
+total patched: 37
+  登录门禁已 patch
+tools/patch.sh: line 54: unexpected EOF while looking for matching `"'
