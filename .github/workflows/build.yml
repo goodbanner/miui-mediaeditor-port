@@ -39,9 +39,27 @@ jobs:
         run: |
           bash tools/patch.sh apk_dec .
 
+      - name: Patch diagnostics
+        run: |
+          { grep -rn "shouldCheckLoginState" apk_dec --include=*.smali || true; } > patch_report.txt
+          echo "--- patched method bodies ---" >> patch_report.txt
+          grep -rn -A2 "shouldCheckLoginState" apk_dec --include=*.smali >> patch_report.txt
+          cat patch_report.txt
+
       - name: Rebuild
         run: |
-          java -Xmx6g -jar apktool.jar b -f -o rebuilt.apk --frame-path framework apk_dec
+          java -Xmx6g -jar apktool.jar b -f -o rebuilt.apk --frame-path framework apk_dec 2>&1 | tee rebuild.log
+          test "${PIPESTATUS[0]}" -eq 0
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            patch_report.txt
+            rebuild.log
+          retention-days: 14
 
       - name: Sign
         run: |
