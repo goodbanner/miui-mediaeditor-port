@@ -31,4 +31,8 @@ echo "==> 绕过 AI 修图「未登录小米账号」门禁（shouldCheckLoginSt
 python3 "$ROOT/tools/patch_login.py" "$DEC"
 echo "  登录门禁已 patch"
 
+echo "==> 绕过 AccountUtil 账号名为空导致的登录窗（ka0/d.a 恒返回假账号）"
+python3 "$ROOT/tools/patch_account.py" "$DEC"
+echo "  账号名已 patch"
+
 echo "==> patch.sh 完成"
