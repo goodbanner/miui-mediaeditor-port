@@ -8,12 +8,23 @@ import sys
 root = sys.argv[1]
 # 匹配 .method ... shouldCheckLoginState(...)Z ... 到 .end method 之间的方法体
 # 签名实际是 (Z)Z（带一个 boolean 入参），正则放宽为任意参数列表。
+# 必须保留原方法体的 .locals/.registers 指令，否则 smali 编译报
+# 「A .registers or .locals directive must be present for a non-abstract/non-final method」。
 pat = re.compile(
-    r'(\.method[^\n]*\bshouldCheckLoginState\s*\([^)]*\)\s*Z[^\n]*\n)(.*?)(\n\.end method)',
+    r'(\.method[^\n]*\bshouldCheckLoginState\s*\([^)]*\)\s*Z[^\n]*\n)'
+    r'([ \t]*\.(?:locals|registers)[^\n]*\n)?'
+    r'(.*?)(\n\.end method)',
     re.S,
 )
 # 记录任何非 Z 返回的 shouldCheckLoginState（避免漏改变体）
 any_pat = re.compile(r'\.method[^\n]*\bshouldCheckLoginState\s*\([^)]*\)[^\n]*\n', re.M)
+
+
+def repl(mo):
+    head = mo.group(1)
+    directive = mo.group(2) or '    .locals 1\n'
+    return head + directive + '    const/4 v0, 0x1\n    return v0\n' + mo.group(4)
+
 
 count = 0
 skipped = []
@@ -28,10 +39,7 @@ for dirpath, _dirs, files in os.walk(root):
             continue
         if 'shouldCheckLoginState' not in s:
             continue
-        ns, m = pat.subn(
-            lambda mo: mo.group(1) + '    const/4 v0, 0x1\n    return v0\n' + mo.group(3),
-            s,
-        )
+        ns, m = pat.subn(repl, s)
         if m:
             open(p, 'w', encoding='utf-8').write(ns)
             count += m
