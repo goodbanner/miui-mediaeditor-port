@@ -23,9 +23,6 @@ jobs:
           curl -sSL -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar
           java -jar apktool.jar --version
 
-      - name: Install MIUI framework (apktool if)
-        run: java -jar apktool.jar if framework
-
       - name: Download original APK from release
         run: |
           curl -sSL -o orig.apk \
