@@ -22,7 +22,13 @@ else:
 PY
 
 echo "==> 注入缺失类桩（miui.os.Build / miui.util.HapticFeedbackUtil / com.xiaomi.mimotion.MimotionUtils）"
+# 桩默认落到 smali（classes.dex）；apktool 会把三个 smali* 目录分别编译成 classes/classes2/classes3.dex。
+# 为保证与引用方同 dex，桩放到 smali（classes.dex）即可——跨 dex 引用在 multidex 下合法。
 cp -r "$STUBS"/. "$DEC/smali/"
 echo "  已注入 $(find "$STUBS" -name '*.smali' | wc -l) 个桩文件"
+
+echo "==> 绕过 AI 修图「未登录小米账号」门禁（shouldCheckLoginState 恒返回 true）"
+python3 "$ROOT/tools/patch_login.py" "$DEC"
+echo "  登录门禁已 patch"
 
 echo "==> patch.sh 完成"
