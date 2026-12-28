@@ -53,10 +53,22 @@ jobs:
             --ksPass android --ksKeyPass android \
             --skipZipAlign --out signed
 
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mediaeditor-port
+          path: signed/*.apk
+          retention-days: 14
+
+      - name: Debug gh auth
+        run: |
+          echo "GH_TOKEN set: ${GH_TOKEN:+yes}"
+          gh auth status 2>&1 || true
+
       - name: Publish release asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p out && cp signed/*.apk out/mediaeditor-port.apk
           gh release create "build-${{ github.sha }}" out/mediaeditor-port.apk \
-            --title "mediaeditor-port build ${{ github.sha }}" --notes "CI build" || true
+            --title "mediaeditor-port build ${{ github.sha }}" --notes "CI build"
