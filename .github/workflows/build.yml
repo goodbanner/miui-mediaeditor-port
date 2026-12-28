@@ -37,7 +37,9 @@ jobs:
 
       - name: Apply patch
         run: |
-          bash tools/patch.sh apk_dec .
+          mkdir -p ci-logs
+          bash tools/patch.sh apk_dec . 2>&1 | tee ci-logs/patch.log
+          test "${PIPESTATUS[0]}" -eq 0
 
       - name: Patch diagnostics
         run: |
@@ -113,7 +115,7 @@ jobs:
             -d "{\"tag_name\":\"${TAG}\",\"name\":\"mediaeditor-port build ${TAG}\",\"body\":\"CI build ${TAG}\"}")
           echo "release create response: ${RESP}"
           UPLOAD_URL=$(echo "$RESP" | python3 -c "import sys,json;u=json.load(sys.stdin).get('upload_url','');print(u.split('{?')[0])")
-          if [ -z "$UPLOAD_URL" ]; then echo "release create failed: $RESP"; exit 1; fi
+          if [ -z "$UPLOAD_URL" ]; then echo "release create failed: ${RESP}"; exit 1; fi
           CODE=$(curl -s -o /tmp/upload_resp.txt -w "%{http_code}" -X POST \
             -H "Authorization: Bearer ${GH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
