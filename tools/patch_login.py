@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-# 绕过 AI 修图「未登录小米账号」门禁：把所有 shouldCheckLoginState()Z 改成恒返回 true。
+# 绕过 AI 修图「未登录小米账号」门禁：把所有 shouldCheckLoginState(...)Z 改成恒返回 true。
 # 用法：patch_login.py <apktool-decoded-dir>
 import os
 import re
 import sys
 
 root = sys.argv[1]
-# 匹配 .method ... shouldCheckLoginState()Z ... 到 .end method 之间的方法体
+# 匹配 .method ... shouldCheckLoginState(...)Z ... 到 .end method 之间的方法体
+# 签名实际是 (Z)Z（带一个 boolean 入参），正则放宽为任意参数列表。
 pat = re.compile(
-    r'(\.method[^\n]*\bshouldCheckLoginState\s*\(\s*\)\s*Z[^\n]*\n)(.*?)(\n\.end method)',
+    r'(\.method[^\n]*\bshouldCheckLoginState\s*\([^)]*\)\s*Z[^\n]*\n)(.*?)(\n\.end method)',
     re.S,
 )
 # 记录任何非 Z 返回的 shouldCheckLoginState（避免漏改变体）
