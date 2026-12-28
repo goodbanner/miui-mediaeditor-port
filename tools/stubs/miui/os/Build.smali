@@ -2,13 +2,20 @@
 .super Ljava/lang/Object;
 .source "Build.java"
 
-.field public static final IS_DEVELOPMENT_VERSION:Z = 0x0
-.field public static final IS_STABLE_VERSION:Z = 0x1
+.field public static final IS_DEVELOPMENT_VERSION:Z
+.field public static final IS_STABLE_VERSION:Z
 
 .method public constructor <init>()V
     .registers 1
-
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
 
+.method static constructor <clinit>()V
+    .registers 2
+    const/4 v0, 0x0
+    sput-boolean v0, Lmiui/os/Build;->IS_DEVELOPMENT_VERSION:Z
+    const/4 v0, 0x1
+    sput-boolean v0, Lmiui/os/Build;->IS_STABLE_VERSION:Z
     return-void
 .end method
