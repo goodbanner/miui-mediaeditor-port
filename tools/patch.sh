@@ -21,6 +21,19 @@ else:
     print('  已移除 micloud-sdk')
 PY
 
+echo "==> 补 GET_ACCOUNTS 权限（云端 AI 读小米账号必需，否则 getAccountsByType 返回空）"
+python3 - "$MANIFEST" <<'PY'
+import sys, re
+p = sys.argv[1]
+s = open(p, encoding='utf-8').read()
+if 'android.permission.GET_ACCOUNTS' in s:
+    print('  GET_ACCOUNTS 已存在，跳过')
+else:
+    s = re.sub(r'(<manifest[^>]*>)', r'\1\n    <uses-permission android:name="android.permission.GET_ACCOUNTS"/>', s, count=1)
+    open(p, 'w', encoding='utf-8').write(s)
+    print('  已注入 GET_ACCOUNTS')
+PY
+
 echo "==> 注入缺失类桩（miui.os.Build / miui.util.HapticFeedbackUtil / com.xiaomi.mimotion.MimotionUtils）"
 # 桩默认落到 smali（classes.dex）；apktool 会把三个 smali* 目录分别编译成 classes/classes2/classes3.dex。
 # 为保证与引用方同 dex，桩放到 smali（classes.dex）即可——跨 dex 引用在 multidex 下合法。
