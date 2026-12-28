@@ -51,4 +51,4 @@ echo "  登录门禁已 patch"
 # echo "==> 绕过 AccountUtil 账号名为空导致的登录窗"
 # python3 "$ROOT/tools/patch_account.py" "$DEC"
 
-echo "==> patch.sh 完成
+echo "==> patch.sh 完成"
