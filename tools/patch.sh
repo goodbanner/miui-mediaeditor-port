@@ -45,6 +45,8 @@ PY
 echo "==> 绕过 AI 修图「未登录小米账号」门禁（shouldCheckLoginState 恒返回 false）"
 python3 "$ROOT/tools/patch_login.py" "$DEC"
 echo "  登录门禁已 patch"
+echo "==> 为 OAID 注入稳定非空兜底值（云端 AI create 设备 ID 校验）"
+python3 "$ROOT/tools/patch_oaid.py" "$DEC"
 
 # 注意：不要 fake AccountUtil 账号名（patch_account.py）——云端 AI 要用真实小米账号鉴权，
 # fake "miui_user" 会让服务端拒绝。用户需先在「小米账号」App 登录，AccountUtil 才返回真账号。
